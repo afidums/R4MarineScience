@@ -13,5 +13,19 @@ library(tmap) # Thematic maps are geographical maps in which spatial data distri
 #load the copepod data into R studio
 dat <- read.csv("../data/workshop4/copepods_raw.csv")
 dat
+
+#4.7 - plotting coordinates of the samples 
+ggplot(dat) + 
+  aes(x = longitude, y = latitude, color = richness_raw) +
+  geom_point()
+#this is not a map, the image is not bent to wrap around earth, the actual distances between points is wrong
+
+#looking at how richness changes with latitude 
+ggplot(dat, aes(x = latitude, y = richness_raw)) + 
+  stat_smooth() + 
+  geom_point()
+
+#4.8 - Getting going with maps 
+#
 ```
 
