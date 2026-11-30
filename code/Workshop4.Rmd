@@ -1,5 +1,17 @@
 
 ```{r}
+#giving loading packages their own section so they are only ran once 
+library(tidyverse)
+library(sf) # simple features
+library (terra) # for raster
+library(tmap) # Thematic maps are geographical maps in which spatial data distributions are visualized
 
+```
+
+
+```{r}
+#load the copepod data into R studio
+dat <- read.csv("../data/workshop4/copepods_raw.csv")
+dat
 ```
 
