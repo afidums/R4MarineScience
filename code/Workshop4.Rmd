@@ -56,6 +56,31 @@ tmap_save(tm1, filename = "../code/outputs/Richness-map.png",
 #loading in spatial data 
 aus <- st_read("../data/workshop4/spatial-data/Aussie/Aussie.shp")
 
+shelf <- st_read("../data/workshop4/spatial-data/aus_shelf/aus_shelf.shp")
 
+#checking data through using the object name
+aus
+shelf
+
+#mapping the polygon 
+ tm_shape(shelf) + 
+  tm_polygons()
+
+#a map with more layering 
+tm2 <- tm_shape(shelf, bbox = sdat) +
+  tm_polygons(col = "lightblue") +
+  tm_shape(aus) +
+  tm_polygons(col = "grey80") +
+  tm_shape(sdat) +
+  tm_dots()
+
+tm2
+
+#4.14 exploring t_map
+ tmap_style("beaver")
+ 
+ vignette('tmap-getstarted')
+
+  
 ```
 
