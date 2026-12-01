@@ -52,5 +52,10 @@ tm1 <- tm_shape(sdat) +
 tmap_save(tm1, filename = "../code/outputs/Richness-map.png", 
           width = 600, height = 600)
 
+#4.13
+#loading in spatial data 
+aus <- st_read("../data/workshop4/spatial-data/Aussie/Aussie.shp")
+
+
 ```
 
