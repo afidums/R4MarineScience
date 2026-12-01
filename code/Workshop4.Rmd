@@ -26,6 +26,31 @@ ggplot(dat, aes(x = latitude, y = richness_raw)) +
   geom_point()
 
 #4.8 - Getting going with maps 
-#
+#turning our data into a features collection 
+sdat <- st_as_sf(dat, coords = c("longitude", "latitude"), 
+                 crs = 5126)
+
+#4.9 - coordinate reference systems 
+crs5126 <- st_crs(5126)
+crs5126 # look at the whole CRS
+crs5126$Name # pull out just the name of the crs
+crs5126$wkt # crs in well-known text format
+
+#4.10 - feature collection(points)
+sdat #contains geometry data - the coordinate data 
+
+#4.11 cartography 
+plot(sdat) #plots every variable 
+plot(sdat["richness_raw"]) #using [] to map a single variable - richness 
+
+#4.12 - Thematic maps for communication 
+#using tmap - works similarly to ggplot 
+tm1 <- tm_shape(sdat) + 
+  tm_dots(col = "richness_raw") #points using richness raw as the colour 
+
+#saving the map
+tmap_save(tm1, filename = "../code/outputs/Richness-map.png", 
+          width = 600, height = 600)
+
 ```
 
