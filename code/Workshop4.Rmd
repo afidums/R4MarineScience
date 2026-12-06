@@ -28,10 +28,10 @@ ggplot(dat, aes(x = latitude, y = richness_raw)) +
 #4.8 - Getting going with maps 
 #turning our data into a features collection 
 sdat <- st_as_sf(dat, coords = c("longitude", "latitude"), 
-                 crs = 5126)
+                 crs = 4326)
 
 #4.9 - coordinate reference systems 
-crs5126 <- st_crs(5126)
+crs5126 <- st_crs(4326)
 crs5126 # look at the whole CRS
 crs5126$Name # pull out just the name of the crs
 crs5126$wkt # crs in well-known text format
@@ -70,7 +70,7 @@ shelf
 tm2 <- tm_shape(shelf, bbox = sdat) +
   tm_polygons(col = "lightblue") +
   tm_shape(aus) +
-  tm_polygons(col = "grey80") +
+  tm_polygons(col = "grey80")  +
   tm_shape(sdat) +
   tm_dots()
 
