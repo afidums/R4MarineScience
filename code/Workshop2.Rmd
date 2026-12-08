@@ -185,12 +185,14 @@ final_plot <- master_summary |>
     y = "Abundance (per day)"
   )
 
+final_plot
+
 #Outputing the final dataset, master summary and the plots 
 write_csv(final_dataset, "outputs/tables/final_dataset_estuary.csv")
 write_csv(master_summary, "outputs/tables/master_summary_estuary.csv")
 ggsave("outputs/figures/EstuaryGraph.png", 
        plot = final_plot, 
-       width = 120, height = 120, 
+       width = 240, height = 240, 
        units = "mm", dpi = 300)
 
 ```
