@@ -1,5 +1,5 @@
 ---
-title: "Workshop2"
+title: "Workshop 2"
 author: "afidums"
 date: "2026-09-29"
 output: html_document
@@ -158,7 +158,7 @@ master_summary
 
 #Phase 5 - Visual Communication 
 #visualing how different species change along salinity gradient with a multi-panel plot using ggplot2 and facet_wrap()
-master_summary |> 
+final_plot <- master_summary |> 
   ggplot(aes(x = site, y = mean_count, fill = scientific_name)) +
   geom_line(group = 1) +
   # add in points from master data
@@ -184,6 +184,15 @@ master_summary |>
   #  y = "Daily abundance (n day^-1)"
     y = "Abundance (per day)"
   )
+
+#Outputing the final dataset, master summary and the plots 
+write_csv(final_dataset, "outputs/tables/final_dataset_estuary.csv")
+write_csv(master_summary, "outputs/tables/master_summary_estuary.csv")
+ggsave("outputs/figures/EstuaryGraph.png", 
+       plot = final_plot, 
+       width = 120, height = 120, 
+       units = "mm", dpi = 300)
+
 ```
 
 
