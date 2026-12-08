@@ -34,9 +34,8 @@ plot1 <- ggplot(data = other_fisheries, aes(x = x, y = y)) +
 plot1
 
 #creating a dataset without the tuna fisheries to make an abline for dataset 2 
-other_fisheries2 <- subset(data2, !Regions %in% c("Atl", "Pac", "Ind"))
-
 data2 <- read.csv("../data/workshop3/Workshop3Data2.csv")
+other_fisheries2 <- subset(data2, !Regions %in% c("Atl", "Pac", "Ind"))
 attach(data2)
 plot2 <- ggplot(data = other_fisheries2, aes(x = x, y = y)) +
   geom_point() +
@@ -52,10 +51,16 @@ plot2
 library(cowplot)
 plot3 <- plot_grid(plot1, plot2, labels = c("A", "B"), ncol = 2)
 plot3
+
+ggsave("outputs/figures/Fisheries.png", 
+       plot = plot3, 
+       width = 240, height = 240, 
+       units = "mm", dpi = 300)
+
 ```
 
 ```{r}
-#3.3 
+#
 
 ```
 
