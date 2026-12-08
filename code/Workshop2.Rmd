@@ -106,6 +106,15 @@ summarised_sonde <- sonde %>%
             mean_salinity = mean(salinity, na.rm = TRUE), #calculating mean salinity for each site on each day 
             .groups = "drop") #ungrouping the data
 
+summarised_sonde <- sonde %>%
+  group_by(site, date = as.Date(true_time)) %>%
+  summarise(
+    mean_temp = mean(temperature, na.rm = TRUE), #calculating mean temp for each site and each day
+    mean_salinity = mean(salinity, na.rm = TRUE), #calculating mean salinity for each site on each day
+    se_salinity = sd(salinity, na.rm = TRUE) / sqrt(sum(!is.na(salinity))), #calculating se salinity for each site on each day
+    .groups = "drop" #ungrouping the data
+  )
+
 #using mutating join to merge species_dictonary into catch data, to replace common names with the scientific names
 #first standardising all the names in the catch data
 estuary_catch_log_clean2 <- estuary_catch_log_clean |>
@@ -133,6 +142,8 @@ zero_data_framework <- master_data |>
 final_dataset <- zero_data_framework |>
   mutate(count = coalesce(count, 0))
 
+final_dataset
+
 #Phase 4
 #using final dataset to generate a summary table showing mean standard error on fish catch and salinity for each scientific species across each estuary zone 
 master_summary <- final_dataset |>
@@ -140,8 +151,10 @@ master_summary <- final_dataset |>
   summarise(mean_count = mean(count, na.rm = TRUE),
             se_count = sd(count, na.rm = TRUE) / sqrt(n()),
             mean_salinity = mean(mean_salinity, na.rm = TRUE),
-            se_salinity = sd(mean_salinity, na.rm = TRUE) / sqrt(n()),
+            se_salinity = sd(se_salinity, na.rm = TRUE) / sqrt(n()),
             .groups = "drop")
+
+master_summary
 
 #Phase 5 - Visual Communication 
 #visualing how different species change along salinity gradient with a multi-panel plot using ggplot2 and facet_wrap()
