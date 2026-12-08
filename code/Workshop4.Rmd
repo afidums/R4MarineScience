@@ -49,7 +49,7 @@ tm1 <- tm_shape(sdat) +
   tm_dots(col = "richness_raw") #points using richness raw as the colour 
 
 #saving the map
-tmap_save(tm1, filename = "../code/outputs/Richness-map.png", 
+tmap_save(tm1, filename = "../code/outputs/figures/Richness-map.png", 
           width = 600, height = 600)
 
 #4.13
@@ -76,11 +76,9 @@ tm2 <- tm_shape(shelf, bbox = sdat) +
 
 tm2
 
-#4.14 exploring t_map
- tmap_style("beaver")
- 
- vignette('tmap-getstarted')
-
+#saving the graph
+tmap_save(tm2, filename = "../code/outputs/figures/AusShelf.png", 
+          width = 600, height = 600)
   
 ```
 
