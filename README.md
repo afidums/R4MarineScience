@@ -2,10 +2,10 @@
 R for marine science was for learning how to wrangle datasets - using tidyverse and dplyr - and making graphs - using ggplot2. 
 
 ## Workshops
-Workshop 1/Foundations - Learned to use tidyverse and ggplot2 to tidy data and make some intro graphs 
-Workshop 2 - Advanced data wrangling 
-Workshop 3 - Graph Critique 
-Workshop 4 - Spatial Data Analaysis 
+- Workshop 1/Foundations - Learned to use tidyverse and ggplot2 to tidy data and make some intro graphs 
+- Workshop 2 - Advanced data wrangling 
+- Workshop 3 - Graph Critique 
+- Workshop 4 - Spatial Data Analaysis 
 
 ## Citations 
 Wickham H, François R, Henry L, Müller K, Vaughan D (2026). dplyr: A Grammar of Data Manipulation. R package version 1.2.1, https://dplyr.tidyverse.org.
